@@ -57,7 +57,7 @@
         <div class="about-grid">
             <div class="about-text reveal">
                 <p>I'm a full-stack software engineer based in Dekwaneh, Beirut, focused on building complete systems rather than isolated features. Most of my recent work is centered on ASP.NET Core and Vue 3, but I move comfortably across Flutter and Firebase depending on what a project calls for.</p>
-                <p>I'm currently building an enterprise-grade inventory and e-commerce platform from the ground up — backend architecture, database design, admin tooling, and customer-facing storefront included. I like problems that touch the whole stack.</p>
+                <p>My recent projects include a warehouse management system, an AI-assisted contracting platform, and a restaurant ordering application. I enjoy designing complete workflows, from database integrity and API contracts to usable interfaces.</p>
             </div>
             <div class="fact-list reveal">
                 <div class="fact"><span class="fact-label">LOCATION</span><span>Zahle, Lebanon / Dekwaneh, Beirut</span></div>
@@ -139,6 +139,10 @@
                             <li>@((MarkupString)b)</li>
                         }
                     </ul>
+                    @if (!string.IsNullOrWhiteSpace(p.RepositoryUrl))
+                    {
+                        <a class="project-source" href="@p.RepositoryUrl" target="_blank" rel="noopener noreferrer">View source on GitHub →</a>
+                    }
                     @if (!p.Flagship)
                     {
                         <div class="tags">
@@ -178,14 +182,14 @@
                 <h3>Backend</h3>
                 <div class="skill-sub">// application layer</div>
                 <div class="skill-tags">
-                    <span>C#</span><span>ASP.NET Core</span><span>Entity Framework Core</span><span>SharePoint (ASCX)</span><span>REST APIs</span>
+                    <span>C#</span><span>ASP.NET Core</span><span>Entity Framework Core</span><span>SharePoint (ASCX)</span><span>REST APIs</span><span>AI API Integration</span>
                 </div>
             </div>
             <div class="skill-col reveal" style="--col-color:var(--red-bright)">
                 <h3>Data &amp; Tools</h3>
                 <div class="skill-sub">// persistence &amp; workflow</div>
                 <div class="skill-tags">
-                    <span>PostgreSQL</span><span>SQL Server</span><span>Firebase</span><span>Git / GitHub</span><span>Agile / Scrum</span><span>QuestPDF</span>
+                    <span>PostgreSQL</span><span>SQLite</span><span>SQL Server</span><span>Firebase</span><span>Git / GitHub</span><span>Agile / Scrum</span><span>QuestPDF</span>
                 </div>
             </div>
         </div>
@@ -231,17 +235,36 @@
 {
     new ProjectItem {
         Flagship = true,
-        Eyebrow = "Personal Project — In Progress",
+        Eyebrow = "Personal Project · Completed",
         Title = "Enterprise Inventory &amp; E-Commerce Management System",
-        Description = "A full-stack platform combining an admin management panel with a customer-facing shopping portal — built to enterprise standards from the schema up.",
+        Description = "A full-stack inventory and warehouse management application with supplier workflows, structured QR receiving and purchase order reconciliation.",
+        RepositoryUrl = "https://github.com/michoh0amzo/InventorySystem",
         Tags = new() { "ASP.NET Core", "EF Core", "PostgreSQL", "Vue 3", "TypeScript" },
         Bullets = new() {
             "Layered backend: Controllers, Services, DTOs, EF Core Migrations, REST principles, DI",
             "Modules for inventory, orders, suppliers, bundles, promotions, and reporting",
             "Background service for automatic low-stock alerts",
-            "PDF invoice generation via QuestPDF"
+            "PDF invoice generation via QuestPDF",
+            "Scanner-assisted shipment receiving with duplicate receipt prevention"
         },
         AccentVar = "var(--green-bright)"
+    },
+    new ProjectItem {
+        Eyebrow = "Personal Project · Public source",
+        Title = "LevantVolt",
+        Description = "AI-assisted contracting and project planning platform connecting customer estimates with company workforce, procurement and approval workflows.",
+        RepositoryUrl = "https://github.com/michoh0amzo/LevantVolt_Company",
+        Bullets = new() { "Gemini / OpenAI integration for structured scope and estimates", "Dependency-aware scheduling, booking constraints and company calendars", "Server-side pricing, supplier comparisons and private project tracking" },
+        Tags = new() { "ASP.NET Core 10", "C#", "SQLite", "EF Core", "AI APIs" },
+        AccentVar = "var(--blue-bright)"
+    },
+    new ProjectItem {
+        Eyebrow = "Client-oriented Project · Local MVP",
+        Title = "SIX Restaurant Ordering System",
+        Description = "Mobile-friendly ordering and restaurant operations application with a protected owner dashboard.",
+        Bullets = new() { "No-login ordering with item instructions and order tracking", "Server-validated pricing, menu management and availability", "Server-Sent Events and polling for owner notifications" },
+        Tags = new() { "ASP.NET Core 10", "SQLite", "JavaScript", "SSE" },
+        AccentVar = "var(--red-bright)"
     },
     new ProjectItem {
         Eyebrow = "Senior Capstone",
@@ -274,6 +297,7 @@
         public List<string> Tags { get; set; } = new();
         public string AccentVar { get; set; } = "var(--blue-bright)";
         public bool Flagship { get; set; } = false;
+        public string RepositoryUrl { get; set; } = "";
     }
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
