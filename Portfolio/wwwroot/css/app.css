@@ -913,3 +913,5 @@ footer {
     font-size: 13px;
     font-family: 'JetBrains Mono',monospace;
 }
+
+.project-source{display:inline-flex;align-items:center;gap:8px;color:var(--accent-color,var(--blue-bright));font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;margin:8px 0 12px;align-self:flex-start}.project-source:hover{text-decoration:underline}.project-source:focus-visible{outline:2px solid var(--blue-bright);outline-offset:4px}
