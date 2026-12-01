@@ -915,3 +915,6 @@ footer {
 }
 
 .project-source{display:inline-flex;align-items:center;gap:8px;color:var(--accent-color,var(--blue-bright));font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;margin:8px 0 12px;align-self:flex-start}.project-source:hover{text-decoration:underline}.project-source:focus-visible{outline:2px solid var(--blue-bright);outline-offset:4px}
+
+/* Project cards and expansion control retain the existing dark palette. */
+.project-card-footer{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}.project-card-footer .tags{margin:0}.project-card-footer .project-source{margin:0}.project-card.flagship .project-card-footer{grid-column:1/-1;margin-top:0}.project-card.flagship{row-gap:16px}.project-card.flagship ul{margin:0}.project-more{display:flex;justify-content:center;margin-top:36px}.project-more-button{background:var(--bg-panel);color:var(--text);border-color:var(--border);appearance:none;border-radius:6px}.project-more-button:hover{background:var(--bg-panel-2);border-color:var(--blue-bright);color:var(--blue-bright)}.project-more-button:focus-visible{outline:2px solid var(--blue-bright);outline-offset:4px}.project-grid:has(> .project-card:last-child:nth-child(5))>.project-card:last-child{grid-column:auto}@media(max-width:900px){.project-card.flagship .project-card-footer{grid-column:1}}
