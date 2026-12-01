@@ -118,7 +118,7 @@
         <div class="project-grid">
             @foreach (var p in VisibleProjects)
             {
-                <div class="project-card @(p.Flagship ? "flagship" : "") reveal" style="--accent-color:@p.AccentVar">
+                <div @key="p.Title" class="project-card @(p.Flagship ? "flagship" : "") reveal" style="--accent-color:@p.AccentVar">
                     <div>
                         <div class="project-tag-eyebrow">@p.Eyebrow</div>
                         <h3>@((MarkupString)p.Title)</h3>
@@ -139,10 +139,7 @@
                             <li>@((MarkupString)b)</li>
                         }
                     </ul>
-                    @if (!string.IsNullOrWhiteSpace(p.RepositoryUrl))
-                    {
-                        <a class="project-source" href="@p.RepositoryUrl" target="_blank" rel="noopener noreferrer">View source on GitHub →</a>
-                    }
+                    <div class="project-card-footer">
                     @if (!p.Flagship)
                     {
                         <div class="tags">
@@ -152,13 +149,18 @@
                             }
                         </div>
                     }
+                    @if (!string.IsNullOrWhiteSpace(p.RepositoryUrl))
+                    {
+                        <a class="project-source" href="@p.RepositoryUrl" target="_blank" rel="noopener noreferrer">View source on GitHub →</a>
+                    }
+                    </div>
                 </div>
             }
         </div>
         @if (ShowLoadMore)
         {
-            <div style="text-align:center;margin-top:36px;">
-                <button class="btn btn-outline" @onclick="() => showAllProjects = true">Load More Projects ↓</button>
+            <div class="project-more">
+                <button type="button" class="btn btn-outline project-more-button" @onclick="() => showAllProjects = true">Load More Projects ↓</button>
             </div>
         }
     </div>
@@ -301,9 +303,6 @@
     }
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender)
-        {
-            await JS.InvokeVoidAsync("initPortfolio");
-        }
+        await JS.InvokeVoidAsync("initPortfolio");
     }
 }
